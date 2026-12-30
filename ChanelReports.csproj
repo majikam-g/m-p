@@ -6,6 +6,7 @@
 		<RootNamespace>ChanelReports</RootNamespace>
 		<Nullable>enable</Nullable>
 		<UseWindowsForms>true</UseWindowsForms>
+		<UseWPF>true</UseWPF>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<SatelliteResourceLanguages>fa</SatelliteResourceLanguages>
 
@@ -17,7 +18,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Content Include="reporting.ico" />
+		<Content Include="reporting.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="System.IO" />
 	</ItemGroup>
 
 	<ItemGroup>

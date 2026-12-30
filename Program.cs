@@ -1,6 +1,4 @@
 ﻿using Chanel_Reports.Data;
-using Chanel_Reports.Forms;
-using Chanel_Reports.Services;
 using Chanel_Reports.Fonts;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,10 +12,8 @@ namespace Chanel_Reports
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-
-            ApplicationConfiguration.Initialize();
+            System.Windows.Forms.Application.EnableVisualStyles();
+            System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
 
             try
             {
@@ -39,7 +35,12 @@ namespace Chanel_Reports
 
             FontManager.LoadFonts();
 
-            Application.Run(new MainForm());
+            var application = new System.Windows.Application
+            {
+                ShutdownMode = System.Windows.ShutdownMode.OnMainWindowClose
+            };
+
+            application.Run(new MainWindow());
         }
     }
 }
